@@ -1,0 +1,4 @@
+Slide : https://docs.google.com/presentation/d/11x75m7p4t0JrKqBYYJz-wJ4JoulOPZShdvOeXyaGpu8/edit?usp=sharing
+
+
+Source Code : https://github.com/ProgrammerZamanNow/belajar-laravel-security
