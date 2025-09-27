@@ -12,6 +12,7 @@ use Illuminate\Foundation\Support\Providers\AuthServiceProvider as ServiceProvid
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Auth\Access\Response;
 
 class AuthServiceProvider extends ServiceProvider
 {
@@ -63,6 +64,15 @@ class AuthServiceProvider extends ServiceProvider
         });
         Gate::define("delete-contact", function (User $user, Contact $contact) {
             return $user->id == $contact->user_id;
+        });
+
+        // _13_ Gate Response
+        Gate::define("create-contact", function (User $user) {
+            if ($user->name == "admin") {
+                return Response::allow();
+            } else {
+                return Response::deny("You are not admin");
+            }
         });
     }
 }
