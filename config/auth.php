@@ -36,6 +36,16 @@ return [
     */
 
     'guards' => [
+        // Custom guard baru dengan nama "_08_guard_token"
+        "_08_guard_token" => [
+            // "driver" → menentukan jenis guard yang digunakan
+            // Di sini kita pakai "ini_token" yaitu nama guard kustom yang sudah kita daftarkan di AppServiceProvider
+            "driver" => "ini_token",
+
+            // "provider" → menentukan dari mana data user diambil
+            // "users" mengarah ke konfigurasi 'providers' yang biasanya memakai Eloquent atau database
+            "provider" => "users",
+        ],
         'web' => [
             'driver' => 'session',
             'provider' => 'users',

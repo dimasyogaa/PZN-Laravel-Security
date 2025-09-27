@@ -22,6 +22,13 @@ Route::get("/users/login", [\App\Http\Controllers\_04_User_Session\UserControlle
 Route::get("/users/current", [\App\Http\Controllers\_04_User_Session\UserController::class, "current"])
 ->middleware("auth");
 
+// _08_ Guard
+Route::get("/api/users/current", [\App\Http\Controllers\_04_User_Session\UserController::class, "current"])
+    // Menambahkan middleware "auth:_08_guard_token"
+    // Artinya: untuk mengakses route ini, user harus terautentikasi
+    // menggunakan guard bernama "_08_guard_token" (guard custom yang kita daftarkan sebelumnya)
+    ->middleware("auth:_08_guard_token");
+
 Route::get('/', function () {
     return view('welcome');
 });
