@@ -14,6 +14,10 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
+// _04_ User Session
+Route::get("/users/login", [\App\Http\Controllers\_04_User_Session\UserController::class, "login"]);
+Route::get("/users/current", [\App\Http\Controllers\_04_User_Session\UserController::class, "current"]);
+
 Route::get('/', function () {
     return view('welcome');
 });
