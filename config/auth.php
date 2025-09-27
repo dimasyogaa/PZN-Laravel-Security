@@ -46,6 +46,12 @@ return [
             // "users" mengarah ke konfigurasi 'providers' yang biasanya memakai Eloquent atau database
             "provider" => "users",
         ],
+
+        "_09_simple_token" => [
+            "driver" => "ini_token",
+            "provider" => "_09_simple_user_provider",
+        ],
+
         'web' => [
             'driver' => 'session',
             'provider' => 'users',
@@ -74,6 +80,9 @@ return [
             'driver' => 'eloquent',
             'model' => App\Models\User::class,
         ],
+        '_09_simple_user_provider' => [
+            'driver' => 'simple',
+        ]
 
         // 'users' => [
         //     'driver' => 'database',

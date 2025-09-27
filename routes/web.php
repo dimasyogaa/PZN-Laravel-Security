@@ -29,6 +29,11 @@ Route::get("/api/users/current", [\App\Http\Controllers\_04_User_Session\UserCon
     // menggunakan guard bernama "_08_guard_token" (guard custom yang kita daftarkan sebelumnya)
     ->middleware("auth:_08_guard_token");
 
+
+// _09_ User Provider
+Route::get("/simple-api/users/current", [\App\Http\Controllers\_04_User_Session\UserController::class, "current"])
+    ->middleware("auth:_09_simple_token");
+
 Route::get('/', function () {
     return view('welcome');
 });
