@@ -4,7 +4,9 @@ namespace App\Providers;
 
 // use Illuminate\Support\Facades\Gate;
 use App\Models\_11_Gate\Contact;
+use App\Models\_14_Policies\Todo;
 use App\Models\User;
+use App\Policies\TodoPolicy;
 use App\Providers\_08_Guard\TokenGuard;
 use App\Providers\_09_User_Provider\SimpleUserProvider;
 use Illuminate\Foundation\Application;
@@ -22,7 +24,7 @@ class AuthServiceProvider extends ServiceProvider
      * @var array<class-string, class-string>
      */
     protected $policies = [
-        //
+        Todo::class => TodoPolicy::class,
     ];
 
     /**

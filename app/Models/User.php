@@ -4,6 +4,7 @@ namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 use App\Models\_11_Gate\Contact;
+use App\Models\_14_Policies\Todo;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -49,5 +50,10 @@ class User extends Authenticatable
     public function contacts(): HasMany
     {
         return $this->hasMany(Contact::class, "user_id", "id");
+    }
+
+    public function todos(): HasMany
+    {
+        return $this->hasMany(Todo::class, "user_id", "id");
     }
 }
