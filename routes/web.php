@@ -38,6 +38,9 @@ Route::get('/', function () {
     return view('welcome');
 });
 
+// _16_ Authorize Request
+Route::post("/api/todo", [\App\Http\Controllers\_16_Authorize_Request\TodoController::class, "create"]);
+
 Route::get('/dashboard', function () {
     return view('dashboard');
 })->middleware(['auth', 'verified'])->name('dashboard');
