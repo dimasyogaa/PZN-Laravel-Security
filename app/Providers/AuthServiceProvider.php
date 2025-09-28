@@ -6,6 +6,7 @@ namespace App\Providers;
 use App\Models\_11_Gate\Contact;
 use App\Models\_14_Policies\Todo;
 use App\Models\User;
+use App\Policies\_18_Guest_Access\UserPolicy;
 use App\Policies\TodoPolicy;
 use App\Providers\_08_Guard\TokenGuard;
 use App\Providers\_09_User_Provider\SimpleUserProvider;
@@ -25,6 +26,7 @@ class AuthServiceProvider extends ServiceProvider
      */
     protected $policies = [
         Todo::class => TodoPolicy::class,
+        User::class => UserPolicy::class,
     ];
 
     /**
